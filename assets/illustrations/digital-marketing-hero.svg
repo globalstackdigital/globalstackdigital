@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" font-family="Inter,system-ui,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EEF1FF"/><stop offset="1" stop-color="#EDE9FE"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3B5BFD"/><stop offset="1" stop-color="#6F86FF"/></linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3B5BFD" stop-opacity=".22"/><stop offset="1" stop-color="#3B5BFD" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#2A3A9E" flood-opacity=".16"/></filter>
+<filter id="sm" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#2A3A9E" flood-opacity=".18"/></filter>
+</defs>
+<rect width="720" height="440" rx="28" fill="url(#bg)"/>
+<rect x="150" y="62" width="420" height="316" rx="22" fill="#fff" filter="url(#sh)"/>
+<text x="178" y="104" font-size="15" font-weight="600" fill="#0A0A0A">Campaign funnel</text>
+<rect x="304" y="86" width="62" height="26" rx="13" fill="#EEF1FF"/><circle cx="320" cy="99" r="4" fill="#16A34A"/><text x="330" y="104" font-size="12" font-weight="600" fill="#3B5BFD">Live</text>
+<g font-size="14" font-weight="600" fill="#fff">
+<rect x="178" y="128" width="364" height="46" rx="12" fill="url(#ac)"/><text x="198" y="157">Reach</text>
+<rect x="206" y="184" width="308" height="46" rx="12" fill="#3B5BFD" fill-opacity=".8"/><text x="226" y="213">Clicks</text>
+<rect x="234" y="240" width="252" height="46" rx="12" fill="#3B5BFD" fill-opacity=".62"/><text x="254" y="269">Leads</text>
+<rect x="262" y="296" width="196" height="46" rx="12" fill="#16A34A"/><text x="282" y="325">Customers</text></g>
+<rect x="546" y="24" width="150" height="116" rx="18" fill="#fff" filter="url(#sm)"/>
+<text x="566" y="54" font-size="13" font-weight="600" fill="#0A0A0A">Growth</text>
+<path d="M568 120 L590 108 L612 113 L634 94 L656 98 L676 80 V126 H568Z" fill="url(#ar)"/>
+<path d="M568 120 L590 108 L612 113 L634 94 L656 98 L676 80" stroke="#3B5BFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="676" cy="80" r="5.5" fill="#fff" stroke="#3B5BFD" stroke-width="3"/>
+<rect x="30" y="292" width="150" height="116" rx="18" fill="#fff" filter="url(#sm)"/>
+<text x="48" y="322" font-size="13" font-weight="600" fill="#0A0A0A">Campaigns</text>
+<rect x="48" y="338" width="114" height="26" rx="9" fill="#F6F5F2"/><circle cx="62" cy="351" r="5" fill="#16A34A"/><rect x="74" y="348" width="38" height="6" rx="3" fill="#D9D8D3"/><rect x="128" y="344" width="26" height="14" rx="7" fill="#3B5BFD"/><circle cx="147" cy="351" r="5" fill="#fff"/>
+<rect x="48" y="372" width="114" height="26" rx="9" fill="#F6F5F2"/><circle cx="62" cy="385" r="5" fill="#6F86FF"/><rect x="74" y="382" width="30" height="6" rx="3" fill="#D9D8D3"/><rect x="128" y="378" width="26" height="14" rx="7" fill="#D9D8D3"/><circle cx="135" cy="385" r="5" fill="#fff"/>
+<circle cx="84" cy="106" r="26" fill="#fff" filter="url(#sm)"/>
+<g transform="translate(72 94)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9 9 0 0 1 0 13.6"/></g>
+<circle cx="640" cy="336" r="26" fill="#fff" filter="url(#sm)"/>
+<g transform="translate(628 324)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></g>
+</svg>

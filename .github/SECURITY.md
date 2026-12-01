@@ -1,23 +1,36 @@
-# Security Policy
+# Security Policy — Global Stack Digital
+
+## Supported Versions
+
+| Version | Supported |
+|---------|-----------|
+| main    | ✅ Yes    |
+
+## Reporting a Vulnerability
+
+If you discover a security vulnerability, **do not open a public issue**.
+
+Please report it privately via email:
+
+📧 **globalstackdigital@gmail.com**
+
+Include:
+- Description of the vulnerability
+- Steps to reproduce
+- Potential impact
+- Any suggested fix (optional)
+
+We aim to respond within **48 hours** and resolve critical issues within **7 days**.
 
 ## Scope
 
-This policy covers this static website and its GitHub Pages deployment: the pages, styles and scripts in this repository and the site published from it.
+- `index.html`, `digital-marketing/`, `qa-intelligence/`, `growth-strategy/` — main site
+- `assets/css/`, `assets/js/` — shared frontend code
+- Any exposed credentials or sensitive data
 
-## Reporting a vulnerability
+## Out of Scope
 
-Please do not open a public issue for a security problem. Report it privately by either:
+- Issues in third-party libraries (report to their maintainers)
+- Theoretical vulnerabilities without proof of concept
 
-- emailing **globalstackdigital@gmail.com**, or
-- using GitHub private vulnerability reporting (the "Report a vulnerability" button on the Security tab of this repository).
-
-Helpful details: a description of the issue, steps to reproduce, the potential impact, and a suggested fix if you have one.
-
-## What to expect
-
-We aim to acknowledge reports within 3 business days and to follow up as we investigate. These are goals, not guarantees.
-
-## Out of scope
-
-- Issues in third-party services or libraries (please report them to their maintainers)
-- Theoretical issues without a way to reproduce them
+Thank you for helping keep Global Stack Digital secure. 🙏
