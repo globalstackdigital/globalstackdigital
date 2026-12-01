@@ -1,8 +1,11 @@
-# Global Stack Digital: code owners
-# All files need review from the repository owner before merging.
+# Global Stack Digital — CODEOWNERS
+# All files require review from the repo owner before merging
 
 * @globalstackdigital
 
-/assets/ @globalstackdigital
-/docs/ @globalstackdigital
-/.github/ @globalstackdigital
+# HTML files (main site)
+*.html @globalstackdigital
+
+# Shared styles & behaviour
+assets/css/ @globalstackdigital
+assets/js/ @globalstackdigital

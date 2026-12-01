@@ -1,10 +1,8 @@
 /**
  * main.js — Global Stack Digital
- * Shared behaviour for every page: colour theme toggle, mobile drawer nav,
+ * Shared behaviour for every page: sticky-header border, scroll reveal, mobile menu,
  * icon sprite injection, and the contact form (home page only).
- * Loaded with [defer] at the end of <body> so it never blocks rendering —
- * a tiny inline snippet in <head> applies a saved dark-mode choice before
- * first paint; this file just wires up the interactive bits afterwards.
+ * Loaded with [defer] at the end of <body> so it never blocks rendering.
  */
 (function () {
   "use strict";
@@ -22,20 +20,32 @@
     document.body.insertBefore(svg, document.body.firstChild);
   }
 
-  function initTheme() {
-    var tb = document.getElementById("themebtn");
-    if (!tb) return;
-    function apply(mode) {
-      if (mode === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      else document.documentElement.removeAttribute("data-theme");
-      tb.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  function initHeader() {
+    var h = document.querySelector(".site-header");
+    if (!h) return;
+    var s = null, t = false;
+    function on() {
+      t = false;
+      var v = window.scrollY > 8;
+      if (v !== s) { s = v; h.classList.toggle("is-scrolled", v); }
     }
-    apply(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
-    tb.addEventListener("click", function () {
-      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      apply(next);
-      try { localStorage.setItem("gsd-theme", next); } catch (e) {}
-    });
+    on();
+    window.addEventListener("scroll", function () { if (!t) { t = true; requestAnimationFrame(on); } }, { passive: true });
+  }
+
+  function initReveal() {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.remove("reveal-pending"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    // read all geometry first, then write classes (no layout thrash)
+    var vh = window.innerHeight * 0.92, below = [];
+    els.forEach(function (el) { if (el.getBoundingClientRect().top > vh) below.push(el); });
+    below.forEach(function (el) { el.classList.add("reveal-pending"); io.observe(el); });
   }
 
   function initDrawer() {
@@ -45,9 +55,9 @@
       drawer.classList.toggle("open", open);
       burger.classList.toggle("open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.style.overflow = open ? "hidden" : "";
     }
-    burger.setAttribute("aria-controls", "drawer");
     burger.addEventListener("click", function () { set(!drawer.classList.contains("open")); });
     drawer.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
     document.addEventListener("keydown", function (e) {
@@ -59,8 +69,7 @@
   function initForm() {
     var form = document.getElementById("leadForm");
     if (!form) return;
-    var tag = document.getElementById("savedTag"), note = form.querySelector(".fnote");
-    if (note) note.setAttribute("aria-live", "polite"); /* status messages only ever touch .fnote, never .form-consent */
+    var tag = document.getElementById("savedTag"), note = form.querySelector(".form-note");
     var fields = ["n", "co", "e", "ph", "sv", "bd", "ms"], KEY = "gsd-lead-draft", t;
 
     try {
@@ -75,7 +84,8 @@
       try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
       tag.hidden = false; tag.textContent = "\u2713 Draft saved";
     }
-    form.addEventListener("input", function () {
+    form.addEventListener("input", function (e) {
+      if (e.target.getAttribute && e.target.getAttribute("aria-invalid") && e.target.value.trim()) e.target.removeAttribute("aria-invalid");
       tag.hidden = false; tag.textContent = "Saving\u2026";
       clearTimeout(t); t = setTimeout(save, 600);
     });
@@ -85,12 +95,19 @@
       var val = function (id) { return (form.querySelector("#" + id).value || "").trim(); };
       var name = val("n"), email = val("e"), service = form.querySelector("#sv").value, msg = val("ms");
       var btn = form.querySelector("button[type=submit]");
+      var hp = form.querySelector("[name=botcheck]");
+      if (hp && hp.checked) return;
+      var bad = { n: !name, e: !email, sv: !service, ms: !msg };
+      Object.keys(bad).forEach(function (id) {
+        var el = form.querySelector("#" + id);
+        if (bad[id]) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+      });
       if (!name || !email || !service || !msg) {
-        note.classList.add("is-err");
+        note.classList.add("is-error");
         note.textContent = "Please add your name, email, service and project details.";
         return;
       }
-      note.classList.remove("is-err"); var label = btn.textContent;
+      note.classList.remove("is-error"); var label = btn.textContent;
       btn.disabled = true; btn.textContent = "Sending\u2026";
 
       var fd = new FormData();
@@ -100,23 +117,22 @@
       fd.append("name", name); fd.append("email", email);
       fd.append("company", val("co") || "N/A"); fd.append("phone", val("ph") || "N/A");
       fd.append("service", service); fd.append("budget", form.querySelector("#bd").value || "Not specified");
-      fd.append("message", msg); fd.append("botcheck", "");
+      fd.append("message", msg); fd.append("botcheck", hp && hp.checked ? "true" : "");
 
       try {
         var r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
         var data = await r.json();
         if (r.ok && data.success) {
-          form.reset(); clearTimeout(t); /* a pending autosave must not re-create the draft */
+          form.reset();
           try { localStorage.removeItem(KEY); } catch (e) {}
-          tag.hidden = true; note.classList.remove("is-err");
-          note.textContent = "Message sent. We'll reply within 24 working hours.";
-          /* analytics is optional: safe no-op if the Mixpanel library is blocked or has not loaded (see analytics.js) */
-          try { if (window.mixpanel && typeof window.mixpanel.track === "function") window.mixpanel.track("Lead Submitted", { service: service }); } catch (e) {}
+          tag.hidden = true; note.classList.remove("is-error");
+          note.textContent = "\u2705 Message sent \u2014 we'll reply within 24 hours.";
+          if (window.mixpanel && mixpanel.track) mixpanel.track("Lead Submitted", { service: service });
         } else {
           throw new Error(data.message || "failed");
         }
       } catch (err) {
-        note.classList.add("is-err");
+        note.classList.add("is-error");
         note.textContent = "Could not send right now. Please email globalstackdigital@gmail.com directly.";
       } finally {
         btn.disabled = false; btn.textContent = label;
@@ -126,7 +142,8 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     injectSprite();
-    initTheme();
+    initHeader();
+    initReveal();
     initDrawer();
     initForm();
   });

@@ -1,0 +1,57 @@
+/* motion.css — subtle micro-animations. Hidden states only apply under html.mo (set by motion.js). */
+@keyframes mo-up{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mo-blob{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4%,6%,0) scale(1.12)}}
+@keyframes mo-shine{to{transform:translateX(260%) skewX(-20deg)}}
+
+/* hero load sequence */
+html.mo .mo-hero .mo-in,html.mo .mo-hero .mo-w{animation:mo-up .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
+html.mo .mo-w{display:inline-block}
+.hero-v2>.mo-glow{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.mo-glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform;animation:mo-blob 16s ease-in-out infinite}
+.mo-glow i:nth-child(1){width:46vmin;height:46vmin;left:8%;top:-8%;background:rgba(var(--accent-rgb),.28)}
+.mo-glow i:nth-child(2){width:38vmin;height:38vmin;right:6%;top:12%;background:rgba(var(--violet-rgb),.22);animation-delay:-8s}
+
+/* grid stagger (reveal handled by main.js; this only adds delay) */
+html.mo .mo-stagger{transition-delay:calc(var(--i,0) * 70ms)}
+
+/* bars, line, checklist */
+html.mo .bars i{transform:scaleY(.04);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+html.mo .mo-on .bars i{transform:none}
+html.mo .mini-line path:nth-of-type(2){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.3,.6,.2,1)}
+html.mo .mini-line path:nth-of-type(1){opacity:0;transition:opacity .9s .7s}
+html.mo .mo-on .mini-line path:nth-of-type(2){stroke-dashoffset:0}
+html.mo .mo-on .mini-line path:nth-of-type(1){opacity:1}
+html.mo .mini-list li,html.mo .checks li.mo-ck{opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i,0) * 110ms + 150ms)}
+html.mo .mo-on .mini-list li,html.mo .mo-on .checks li.mo-ck{opacity:1;transform:none}
+
+/* process progress: per-step segments filled via --sp (set by motion.js) */
+.proc-step.mo-act .proc-dot{background:var(--accent);border-color:var(--accent);color:var(--white);box-shadow:0 0 0 5px rgba(var(--accent-rgb),.14)}
+
+/* spotlight + hover lift */
+.tile,.pcard,.stat-card{position:relative}
+.tile::after,.pcard::after,.stat-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),.10),transparent 70%)}
+.pcard-dark::after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--white-rgb),.10),transparent 70%)}
+@media (hover:hover){
+  .tile:hover::after,.pcard:hover::after,.stat-card:hover::after{opacity:1}
+  .pcard,.stat-card{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+  .pcard:hover,.stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px -14px rgba(var(--shadow-rgb),.18)}
+  .tile:hover{box-shadow:0 14px 34px -16px rgba(var(--shadow-rgb),.2)}
+  .mo-arr{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover .mo-arr,.link-arrow:hover .mo-arr,a.tile:hover .mo-arr{transform:translateX(4px)}
+}
+
+/* primary button shine */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(var(--white-rgb),.28),transparent);transform:translateX(0) skewX(-20deg);pointer-events:none}
+@media (hover:hover){.btn-primary:hover::after{animation:mo-shine .8s ease}}
+
+/* header */
+.site-header{transition:border-color .2s,box-shadow .3s,background-color .3s}
+.site-header.mo-scrolled{box-shadow:0 6px 24px -14px rgba(var(--shadow-rgb),.22)}
+
+@media (prefers-reduced-motion:reduce){
+  html.mo .mo-in,html.mo .mo-w,html.mo .bars i,html.mo .mini-list li,html.mo .checks li.mo-ck,html.mo .mini-line path{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;stroke-dashoffset:0!important;transition:none!important}
+  .mo-glow i{animation:none}
+  .btn-primary:hover::after{animation:none}
+  .proc-step::after{transform:none!important}
+}

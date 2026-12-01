@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" font-family="Inter,system-ui,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EEF1FF"/><stop offset="1" stop-color="#EDE9FE"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3B5BFD"/><stop offset="1" stop-color="#6F86FF"/></linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3B5BFD" stop-opacity=".22"/><stop offset="1" stop-color="#3B5BFD" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#2A3A9E" flood-opacity=".16"/></filter>
+<filter id="sm" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#2A3A9E" flood-opacity=".18"/></filter>
+</defs>
+<rect width="720" height="440" rx="28" fill="url(#bg)"/>
+<rect x="150" y="62" width="420" height="316" rx="22" fill="#fff" filter="url(#sh)"/>
+<text x="178" y="104" font-size="15" font-weight="600" fill="#0A0A0A">Growth over time</text>
+<rect x="318" y="86" width="44" height="26" rx="13" fill="#E8F7EE"/><path d="m330 102 5-5 4 3 6-7" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#EEF0F6" stroke-width="1.5"><path d="M178 140H542M178 180H542M178 220H542"/></g>
+<path d="M178 226 L236 215 L294 198 L352 182 L410 164 L468 146 L524 128 V240 H178Z" fill="url(#ar)"/>
+<path d="M178 226 L236 215 L294 198 L352 182 L410 164 L468 146 L524 128" stroke="#3B5BFD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#3B5BFD" stroke-width="3"><circle cx="294" cy="198" r="5.5"/><circle cx="410" cy="164" r="5.5"/><circle cx="524" cy="128" r="6"/></g>
+<path d="M200 296H520" stroke="#E3E6F4" stroke-width="3" stroke-linecap="round"/><path d="M200 296H360" stroke="#3B5BFD" stroke-width="3" stroke-linecap="round"/>
+<g fill="#3B5BFD"><circle cx="200" cy="296" r="12"/><circle cx="280" cy="296" r="12"/><circle cx="360" cy="296" r="12"/></g>
+<circle cx="440" cy="296" r="11" fill="#fff" stroke="#3B5BFD" stroke-width="2.5"/><circle cx="520" cy="296" r="11" fill="#fff" stroke="#C9D1F5" stroke-width="2.5"/>
+<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m194.5 296 4 4 7-8M274.5 296 278.5 300 285.5 292M354.5 296 358.5 300 365.5 292"/></g>
+<g font-size="12" font-weight="500" fill="#636368" text-anchor="middle"><text x="200" y="336">Audit</text><text x="280" y="336">Strategy</text><text x="360" y="336">Execute</text><text x="440" y="336">Optimize</text><text x="520" y="336">Scale</text></g>
+<rect x="546" y="24" width="150" height="116" rx="18" fill="#fff" filter="url(#sm)"/>
+<text x="566" y="54" font-size="13" font-weight="600" fill="#0A0A0A">Retention</text>
+<circle cx="621" cy="100" r="26" stroke="#EDE9FE" stroke-width="9"/><circle cx="621" cy="100" r="26" stroke="#3B5BFD" stroke-width="9" stroke-linecap="round" stroke-dasharray="128 176" transform="rotate(-90 621 100)"/>
+<g transform="translate(609 88)" stroke="#3B5BFD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 10 10l4 4 7-7"/><path d="M15 7h6v6"/></g>
+<rect x="30" y="292" width="150" height="116" rx="18" fill="#fff" filter="url(#sm)"/>
+<text x="48" y="322" font-size="13" font-weight="600" fill="#0A0A0A">Experiments</text>
+<text x="48" y="352" font-size="12" font-weight="500" fill="#636368">A</text><rect x="66" y="344" width="84" height="10" rx="5" fill="#EEF1FF"/><rect x="66" y="344" width="50" height="10" rx="5" fill="#9FB0FF"/>
+<text x="48" y="380" font-size="12" font-weight="500" fill="#636368">B</text><rect x="66" y="372" width="84" height="10" rx="5" fill="#EEF1FF"/><rect x="66" y="372" width="68" height="10" rx="5" fill="#3B5BFD"/>
+<circle cx="84" cy="106" r="26" fill="#fff" filter="url(#sm)"/>
+<g transform="translate(72 94)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></g>
+<circle cx="640" cy="336" r="26" fill="#fff" filter="url(#sm)"/>
+<g transform="translate(628 324)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></g>
+</svg>

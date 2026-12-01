@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" font-family="Inter,system-ui,sans-serif">
+<defs><filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0A0A1E" flood-opacity=".08"/></filter></defs>
+<rect width="720" height="360" rx="28" fill="#F6F5F2"/>
+<g stroke="#3B5BFD" stroke-width="2" stroke-linecap="round" opacity=".35"><path d="M240 100C288 100 280 180 312 180"/><path d="M240 260C288 260 280 180 312 180"/><path d="M480 100C432 100 440 180 408 180"/><path d="M480 260C432 260 440 180 408 180"/></g>
+<circle cx="360" cy="180" r="66" fill="#EEF1FF"/><circle cx="360" cy="180" r="48" fill="#3B5BFD" filter="url(#sh)"/>
+<text x="360" y="186" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="1" fill="#fff">GSD</text>
+<g filter="url(#sh)">
+<g transform="translate(64 72)"><rect x=".5" y=".5" width="175" height="55" rx="16" fill="#fff" stroke="#E7E6E2"/><rect x="14" y="12" width="32" height="32" rx="9" fill="#EEF1FF"/><g transform="translate(18 16)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></g><text x="58" y="33" font-size="13.5" font-weight="600" fill="#0A0A0A">Marketing</text></g>
+<g transform="translate(64 232)"><rect x=".5" y=".5" width="175" height="55" rx="16" fill="#fff" stroke="#E7E6E2"/><rect x="14" y="12" width="32" height="32" rx="9" fill="#EEF1FF"/><g transform="translate(18 16)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g><text x="58" y="33" font-size="13.5" font-weight="600" fill="#0A0A0A">QA intelligence</text></g>
+<g transform="translate(480 72)"><rect x=".5" y=".5" width="175" height="55" rx="16" fill="#fff" stroke="#E7E6E2"/><rect x="14" y="12" width="32" height="32" rx="9" fill="#EDE9FE"/><g transform="translate(18 16)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 20v-6M12 20V9M19 20V4"/></g><text x="58" y="33" font-size="13.5" font-weight="600" fill="#0A0A0A">Growth strategy</text></g>
+<g transform="translate(480 232)"><rect x=".5" y=".5" width="175" height="55" rx="16" fill="#fff" stroke="#E7E6E2"/><rect x="14" y="12" width="32" height="32" rx="9" fill="#EEF1FF"/><g transform="translate(18 16)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></g><text x="58" y="33" font-size="13.5" font-weight="600" fill="#0A0A0A">Lead generation</text></g>
+</g>
+</svg>
