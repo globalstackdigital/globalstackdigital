@@ -30,7 +30,6 @@ html.mo .mo-on .mini-list li,html.mo .mo-on .checks li.mo-ck{opacity:1;transform
 /* spotlight + hover lift */
 .tile,.pcard,.stat-card{position:relative}
 .tile::after,.pcard::after,.stat-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),.10),transparent 70%)}
-.pcard-dark::after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--white-rgb),.10),transparent 70%)}
 @media (hover:hover){
   .tile:hover::after,.pcard:hover::after,.stat-card:hover::after{opacity:1}
   .pcard,.stat-card{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}

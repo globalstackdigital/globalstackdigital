@@ -46,7 +46,7 @@
     }
     var base = i * 0.5 + 1;
     $$(".pill-badge", h).slice(0, 1).forEach(function (e) { e.classList.add("mo-in"); e.style.setProperty("--i", 0); });
-    $$(".lead,.btn-row,.logo-row", h).forEach(function (e, k) { e.classList.add("mo-in"); e.style.setProperty("--i", base + k); });
+    $$(".lead,.btn-row,.desk,.logo-row", h).forEach(function (e, k) { e.classList.add("mo-in"); e.style.setProperty("--i", base + k); });
     h.classList.add("mo-hero");
   }
 

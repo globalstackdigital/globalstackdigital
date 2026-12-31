@@ -18,15 +18,15 @@
 <g fill="#3B5BFD"><circle cx="200" cy="296" r="12"/><circle cx="280" cy="296" r="12"/><circle cx="360" cy="296" r="12"/></g>
 <circle cx="440" cy="296" r="11" fill="#fff" stroke="#3B5BFD" stroke-width="2.5"/><circle cx="520" cy="296" r="11" fill="#fff" stroke="#C9D1F5" stroke-width="2.5"/>
 <g stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m194.5 296 4 4 7-8M274.5 296 278.5 300 285.5 292M354.5 296 358.5 300 365.5 292"/></g>
-<g font-size="12" font-weight="500" fill="#636368" text-anchor="middle"><text x="200" y="336">Audit</text><text x="280" y="336">Strategy</text><text x="360" y="336">Execute</text><text x="440" y="336">Optimize</text><text x="520" y="336">Scale</text></g>
+<g font-size="12" font-weight="500" fill="#5B5F72" text-anchor="middle"><text x="200" y="336">Audit</text><text x="280" y="336">Strategy</text><text x="360" y="336">Execute</text><text x="440" y="336">Optimize</text><text x="520" y="336">Scale</text></g>
 <rect x="546" y="24" width="150" height="116" rx="18" fill="#fff" filter="url(#sm)"/>
 <text x="566" y="54" font-size="13" font-weight="600" fill="#0A0A0A">Retention</text>
 <circle cx="621" cy="100" r="26" stroke="#EDE9FE" stroke-width="9"/><circle cx="621" cy="100" r="26" stroke="#3B5BFD" stroke-width="9" stroke-linecap="round" stroke-dasharray="128 176" transform="rotate(-90 621 100)"/>
 <g transform="translate(609 88)" stroke="#3B5BFD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 10 10l4 4 7-7"/><path d="M15 7h6v6"/></g>
 <rect x="30" y="292" width="150" height="116" rx="18" fill="#fff" filter="url(#sm)"/>
 <text x="48" y="322" font-size="13" font-weight="600" fill="#0A0A0A">Experiments</text>
-<text x="48" y="352" font-size="12" font-weight="500" fill="#636368">A</text><rect x="66" y="344" width="84" height="10" rx="5" fill="#EEF1FF"/><rect x="66" y="344" width="50" height="10" rx="5" fill="#9FB0FF"/>
-<text x="48" y="380" font-size="12" font-weight="500" fill="#636368">B</text><rect x="66" y="372" width="84" height="10" rx="5" fill="#EEF1FF"/><rect x="66" y="372" width="68" height="10" rx="5" fill="#3B5BFD"/>
+<text x="48" y="352" font-size="12" font-weight="500" fill="#5B5F72">A</text><rect x="66" y="344" width="84" height="10" rx="5" fill="#EEF1FF"/><rect x="66" y="344" width="50" height="10" rx="5" fill="#9FB0FF"/>
+<text x="48" y="380" font-size="12" font-weight="500" fill="#5B5F72">B</text><rect x="66" y="372" width="84" height="10" rx="5" fill="#EEF1FF"/><rect x="66" y="372" width="68" height="10" rx="5" fill="#3B5BFD"/>
 <circle cx="84" cy="106" r="26" fill="#fff" filter="url(#sm)"/>
 <g transform="translate(72 94)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></g>
 <circle cx="640" cy="336" r="26" fill="#fff" filter="url(#sm)"/>

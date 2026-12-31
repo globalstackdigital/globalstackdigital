@@ -22,8 +22,8 @@
 <circle cx="676" cy="80" r="5.5" fill="#fff" stroke="#3B5BFD" stroke-width="3"/>
 <rect x="30" y="292" width="150" height="116" rx="18" fill="#fff" filter="url(#sm)"/>
 <text x="48" y="322" font-size="13" font-weight="600" fill="#0A0A0A">Campaigns</text>
-<rect x="48" y="338" width="114" height="26" rx="9" fill="#F6F5F2"/><circle cx="62" cy="351" r="5" fill="#16A34A"/><rect x="74" y="348" width="38" height="6" rx="3" fill="#D9D8D3"/><rect x="128" y="344" width="26" height="14" rx="7" fill="#3B5BFD"/><circle cx="147" cy="351" r="5" fill="#fff"/>
-<rect x="48" y="372" width="114" height="26" rx="9" fill="#F6F5F2"/><circle cx="62" cy="385" r="5" fill="#6F86FF"/><rect x="74" y="382" width="30" height="6" rx="3" fill="#D9D8D3"/><rect x="128" y="378" width="26" height="14" rx="7" fill="#D9D8D3"/><circle cx="135" cy="385" r="5" fill="#fff"/>
+<rect x="48" y="338" width="114" height="26" rx="9" fill="#F4F5FA"/><circle cx="62" cy="351" r="5" fill="#16A34A"/><rect x="74" y="348" width="38" height="6" rx="3" fill="#D3D7E5"/><rect x="128" y="344" width="26" height="14" rx="7" fill="#3B5BFD"/><circle cx="147" cy="351" r="5" fill="#fff"/>
+<rect x="48" y="372" width="114" height="26" rx="9" fill="#F4F5FA"/><circle cx="62" cy="385" r="5" fill="#6F86FF"/><rect x="74" y="382" width="30" height="6" rx="3" fill="#D3D7E5"/><rect x="128" y="378" width="26" height="14" rx="7" fill="#D3D7E5"/><circle cx="135" cy="385" r="5" fill="#fff"/>
 <circle cx="84" cy="106" r="26" fill="#fff" filter="url(#sm)"/>
 <g transform="translate(72 94)" stroke="#3B5BFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9 9 0 0 1 0 13.6"/></g>
 <circle cx="640" cy="336" r="26" fill="#fff" filter="url(#sm)"/>
