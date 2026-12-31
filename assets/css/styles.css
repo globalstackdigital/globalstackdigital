@@ -238,7 +238,7 @@ a.card:hover{transform:translateY(-4px)}
 .site-header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--header-h)}
 .brand{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;font-weight:650;font-size:1.05rem;letter-spacing:-.02em;white-space:nowrap}
 .brand img{width:32px;height:32px;border-radius:9px;object-fit:contain;background:var(--white);border:1px solid var(--border);padding:2px}
-.nav-links{display:none;gap:.25rem}
+.nav-links{display:none;gap:.25rem;margin-inline:1rem}
 .nav-links a{white-space:nowrap;padding:.5rem .9rem;border-radius:var(--radius-pill);font-size:.92rem;font-weight:500;color:var(--muted);transition:color .15s,background .15s}
 .nav-links a:hover{color:var(--text);background:var(--surface)}
 .nav-links a[aria-current="page"]{color:var(--text)}

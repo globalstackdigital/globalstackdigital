@@ -97,14 +97,17 @@
       var btn = form.querySelector("button[type=submit]");
       var hp = form.querySelector("[name=botcheck]");
       if (hp && hp.checked) return;
-      var bad = { n: !name, e: !email, sv: !service, ms: !msg };
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      var bad = { n: !name, e: !emailOk, sv: !service, ms: !msg };
       Object.keys(bad).forEach(function (id) {
         var el = form.querySelector("#" + id);
         if (bad[id]) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
       });
-      if (!name || !email || !service || !msg) {
+      var missing = !name || !email || !service || !msg;
+      if (missing || !emailOk) {
         note.classList.add("is-error");
-        note.textContent = "Please add your name, email, service and project details.";
+        note.textContent = missing ? "Please add your name, email, service and project details." : "Please enter a valid email address, like you@company.com.";
+        form.querySelector("[aria-invalid=true]").focus();
         return;
       }
       note.classList.remove("is-error"); var label = btn.textContent;
